@@ -19,8 +19,8 @@
 项目的业务代码在 `dailyfresh_demo/apps/` 下，共 4 个 Django 应用：
 
 ### 1. 用户模块 `user`
-- **注册**：两次密码校验，用 Ajax（`/user/register_exist/`）检查用户名是否已存在，密码用 SHA1 加密后保存。
-- **登录 / 登出**：基于 Session 保存登录状态；支持“记住用户名”（Cookie）；登录后自动回到登录前访问的页面。
+- **注册**：两次密码校验，用 Ajax（`/user/register_exist/`）检查用户名是否已存在，密码用 Django 的 `make_password`（PBKDF2-SHA256，每个密码随机加盐）加密后保存。
+- **登录 / 登出**：用 `check_password` 校验密码，旧版本以 SHA1 保存的密码登录成功后会自动改存为新格式；基于 Session 保存登录状态；支持“记住用户名”（Cookie）；登录后自动回到登录前访问的页面。
 - **登录校验装饰器**（`login_dec.py`）：未登录时跳转到登录页，并把原地址记在 Cookie 中。
 - **用户中心**：显示个人信息、最近浏览的商品（最多保留 5 条）、分页的历史订单，以及收货地址的维护。
 - **运营内容模型**：首页轮播图 `Banner`、侧边广告 `Advert`。
@@ -144,5 +144,4 @@ greduate_project/
 ## 说明与不足
 
 - 这是教学 / 毕业设计项目，`settings.py` 中开启了 `DEBUG = True`，`SECRET_KEY` 和数据库密码直接写在代码里，不适合直接用于生产环境。
-- 用户密码用不加盐的 SHA1 存储，安全性较弱；可以改用 Django 自带的 `make_password` / `check_password`。
 - 在线支付和物流跟踪尚未实现。

@@ -1,6 +1,8 @@
+import hmac
+import re
 from hashlib import sha1
 
-from django.contrib.auth.hashers import make_password
+from django.contrib.auth.hashers import make_password, check_password
 from django.core.paginator import Paginator
 from django.http import JsonResponse, HttpResponseRedirect
 from django.shortcuts import render, redirect
@@ -13,6 +15,25 @@ from django.views.generic.base import View
 from order.models import OrderInfo
 from user import login_dec
 from user.models import UserInfo, GoodsBrowser, Banner
+
+# 旧版本用不加盐的 SHA1 保存密码，存的是 40 位十六进制串
+LEGACY_SHA1_RE = re.compile(r'^[0-9a-f]{40}$')
+
+
+def verify_password(user, raw_password):
+    """校验密码。旧的 SHA1 密码校验通过后，自动改存为 make_password 生成的加盐哈希。"""
+    def upgrade(raw):
+        user.upwd = make_password(raw)
+        user.save(update_fields=['upwd'])
+
+    if LEGACY_SHA1_RE.match(user.upwd):
+        legacy = sha1(raw_password.encode('utf8')).hexdigest()
+        if not hmac.compare_digest(legacy, user.upwd):
+            return False
+        upgrade(raw_password)
+        return True
+    # check_password 在哈希算法或迭代次数过时时也会调用 upgrade 重新保存
+    return check_password(raw_password, user.upwd, setter=upgrade)
 
 
 def register(request):
@@ -31,10 +52,8 @@ def register_handle(request):
     # 判断两次密码一致性
     if password != confirm_pwd:
         return redirect('/user/register/')
-    # 密码加密
-    s1 = sha1()
-    s1.update(password.encode('utf8'))
-    encrypted_pwd = s1.hexdigest()
+    # 密码加密：make_password 默认使用 PBKDF2-SHA256，并为每个密码生成随机盐
+    encrypted_pwd = make_password(password)
 
     # 创建对象
     UserInfo.objects.create(uname=username, upwd=encrypted_pwd, uemail=email)
@@ -70,9 +89,7 @@ def login_handle(request):  # 没有利用ajax提交表单
     jizhu = request.POST.get('jizhu', 0)
     users = UserInfo.objects.filter(uname=uname)
     if len(users) == 1:  # 判断用户密码并跳转
-        s1 = sha1()
-        s1.update(upwd.encode('utf8'))
-        if s1.hexdigest() == users[0].upwd:
+        if verify_password(users[0], upwd or ''):
             url = request.COOKIES.get('url', '/')
             red = HttpResponseRedirect(url)  # 继承与HttpResponse 在跳转的同时 设置一个cookie值
             # 是否勾选记住用户名，设置cookie
