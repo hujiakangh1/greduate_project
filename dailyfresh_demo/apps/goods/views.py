@@ -58,7 +58,7 @@ def good_list(request, tid, pindex, sort):
     goods_list = []
     # list中间栏商品显示方式
     cart_num, guest_cart = 0, 0
-    user_id = request.session['user_id']
+    user_id = request.session.get('user_id')  # 未登录时为 None
     if user_id:
         guest_cart = 1
         cart_num = CartInfo.objects.filter(user_id=int(user_id)).count()
@@ -140,7 +140,7 @@ def ordinary_search(request):
     pindex = request.GET.get('pindex', 1)
     search_status = True
     cart_num, guest_cart = 0, 0
-    user_id = request.session['user_id']
+    user_id = request.session.get('user_id')  # 未登录时为 None
     if user_id:
         guest_cart = 1
         cart_num = CartInfo.objects.filter(user_id=int(user_id)).count()
