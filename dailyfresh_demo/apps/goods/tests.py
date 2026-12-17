@@ -47,3 +47,47 @@ class GuestAccessTest(TestCase):
         response = self.client.get('/search/', {'q': '苹果'})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.context['cart_num'], 1)
+
+
+class IndexTypeCountTest(TestCase):
+    """首页按实际分类数量显示板块，分类不足 4 个时不报错，超过 4 个只显示前 4 个。"""
+
+    def make_types(self, n):
+        types = []
+        for i in range(n):
+            t = TypeInfo.objects.create(ttitle='分类%d' % i)
+            GoodsInfo.objects.create(
+                gtitle='商品%d' % i, gprice='1.00', gjianjie='简介', gkucun=10, gtype=t)
+            types.append(t)
+        return types
+
+    def test_no_types(self):
+        response = self.client.get('/')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.context['sections']), 0)
+
+    def test_fewer_than_four_types(self):
+        types = self.make_types(2)
+        response = self.client.get('/')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.context['sections']), 2)
+        for t in types:
+            self.assertContains(response, 'id="model0%d"' % t.id)
+            self.assertContains(response, '/list%d_1_1/' % t.id)
+        self.assertContains(response, '商品1')
+
+    def test_more_than_four_types(self):
+        types = self.make_types(5)
+        response = self.client.get('/')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.context['sections']), 4)
+        self.assertNotContains(response, 'id="model0%d"' % types[4].id)
+
+    def test_section_contents(self):
+        t = self.make_types(1)[0]
+        hot = GoodsInfo.objects.create(
+            gtitle='热门商品', gprice='2.00', gjianjie='简介', gkucun=10, gtype=t, gclick=999)
+        section = self.client.get('/').context['sections'][0]
+        self.assertEqual(section['type'], t)
+        self.assertEqual(list(section['new']), [hot, GoodsInfo.objects.get(gtitle='商品0')])
+        self.assertEqual(section['hot'][0], hot)
