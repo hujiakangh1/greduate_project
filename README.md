@@ -145,5 +145,5 @@ greduate_project/
 
 - 这是教学 / 毕业设计项目，`settings.py` 中开启了 `DEBUG = True`，`SECRET_KEY` 和数据库密码直接写在代码里，不适合直接用于生产环境。
 - 用户密码用不加盐的 SHA1 存储，安全性较弱；可以改用 Django 自带的 `make_password` / `check_password`。
-- 首页默认数据库中至少有 4 个商品分类；商品列表页和搜索页直接读取 `session['user_id']`，未登录访问时会报错，需要先登录。
+- 首页默认数据库中至少有 4 个商品分类，否则会报错。
 - 在线支付和物流跟踪尚未实现。
