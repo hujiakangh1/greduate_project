@@ -47,60 +47,25 @@
 		</div>
 	</div>
 
+    {% for section in sections %}
+{#  每个分类一个板块：标题旁是点击量前 4 的商品链接，下方列出最新上架的 4 件商品 #}
 	<div class="list_model">
 		<div class="list_title clearfix">
-			<h3 class="fl" id="model01">新鲜水果</h3>
+			<h3 class="fl" id="model0{{ section.type.id }}">{{ section.type.ttitle }}</h3>
 			<div class="subtitle fl">
 				<span>|</span>
-{#				<a href="#">鲜芒</a>#}
-{#				<a href="#">加州提子</a>#}
-{#				<a href="#">亚马逊牛油果</a>#}
-                {% for g in type01 %}
-                    <a href="/{{ g.id }}/">{{  g.gtitle|slice:'10' }}</a>
-{#                    这里建立一个点击量前四位的商品的链接#}
+                {% for g in section.hot %}
+                    <a href="/{{ g.id }}/">{{ g.gtitle|slice:'10' }}</a>
 {#                    模板过滤器slice, 取变量前 N 个字符，可用于中文 #}
-                {%  endfor %}
+                {% endfor %}
 			</div>
-			<a href="/list1_1_1/" class="goods_more fr" id="fruit_more">查看更多 ></a>
+			<a href="/list{{ section.type.id }}_1_1/" class="goods_more fr">查看更多 ></a>
 		</div>
 
 		<div class="goods_con clearfix">
-			<div class="goods_banner fl"><img src="/static/images/banner02.jpg"></div>
+			<div class="goods_banner fl"><img src="/static/images/{% cycle 'banner02' 'banner02' 'banner04' 'banner03' %}.jpg"></div>
 			<ul class="goods_list fl">
-{#				<li>#}
-{#					<h4><a href="#">草莓</a></h4>#}
-{#					<a href="#"><img src="/static/goods/goods003.jpg"></a>#}
-{#					<div class="prize">¥ 30.00</div>#}
-{#				</li>#}
-                {% for goods in type0 %}
-{#                    按照商品的最新上穿建立显示#}
-                <li>
-                    <h4><a href="/{{ goods.id }}/">{{ goods.gtitle }}</a></h4>
-                    <a href="/{{ goods.id }}/"><img src="/media/{{ goods.gpic }}"></a>
-                    <div class="prize"> ￥ {{ goods.gprice }}/{{ goods.gunit }}  </div>
-                </li>
-                {% endfor %}
-			</ul>
-		</div>
-	</div>
-	<div class="list_model">
-		<div class="list_title clearfix">
-			<h3 class="fl" id="model02">海鲜水产</h3>
-			<div class="subtitle fl">
-				<span>|</span>
-{#				<a href="#">河虾</a>#}
-{#				<a href="#">扇贝</a>				#}
-                {% for g in type1 %}
-                    <a href="/{{ g.id }}/">{{ g.gtitle|slice:'10' }}</a>
-                {% endfor %}
-			</div>
-			<a href="/list2_1_1/" class="goods_more fr">查看更多 ></a>
-		</div>
-
-		<div class="goods_con clearfix">
-			<div class="goods_banner fl"><img src="/static/images/banner02.jpg"></div>
-			<ul class="goods_list fl">
-                {% for goods in type11 %}
+                {% for goods in section.new %}
                 <li>
                     <h4><a href="/{{ goods.id }}/">{{ goods.gtitle }}</a></h4>
                     <a href="/{{ goods.id }}/"><img src="/media/{{ goods.gpic }}"></a>
@@ -111,81 +76,7 @@
 			</ul>
 		</div>
 	</div>
-
-	<div class="list_model">
-		<div class="list_title clearfix">
-			<h3 class="fl" id="model03">速冻食品</h3>
-			<div class="subtitle fl">
-				<span>|</span>
-{#				<a href="#">河虾</a>#}
-{#				<a href="#">扇贝</a>				#}
-                {% for g in type2 %}
-                    <a href="/{{ g.id }}/">{{ g.gtitle|slice:'10' }}</a>
-                {% endfor %}
-			</div>
-			<a href="/list2_1_1/" class="goods_more fr">查看更多 ></a>
-		</div>
-
-		<div class="goods_con clearfix">
-			<div class="goods_banner fl"><img src="/static/images/banner04.jpg"></div>
-			<ul class="goods_list fl">
-                {% for goods in type21 %}
-                <li>
-                    <h4><a href="/{{ goods.id }}/">{{ goods.gtitle }}</a></h4>
-                    <a href="/{{ goods.id }}/"><img src="/media/{{ goods.gpic }}"></a>
-{#                    静态文件添加目录static前一定加"/"#}
-                    <div class="prize"> ￥ {{ goods.gprice }}/{{ goods.gunit }} </div>
-                </li>
-                {% endfor %}
-			</ul>
-		</div>
-	</div>
-
-	<div class="list_model">
-		<div class="list_title clearfix">
-			<h3 class="fl" id="model04">新鲜蔬菜</h3>
-			<div class="subtitle fl">
-				<span>|</span>
-{#				<a href="#">河虾</a>#}
-{#				<a href="#">扇贝</a>				#}
-                {% for g in type3 %}
-                    <a href="/{{ g.id }}/">{{ g.gtitle|slice:'10' }}</a>
-                {% endfor %}
-			</div>
-			<a href="/list2_1_1/" class="goods_more fr">查看更多 ></a>
-		</div>
-
-		<div class="goods_con clearfix">
-			<div class="goods_banner fl"><img src="/static/images/banner03.jpg"></div>
-			<ul class="goods_list fl">
-                {% for goods in type31 %}
-                <li>
-                    <h4><a href="/{{ goods.id }}/">{{ goods.gtitle }}</a></h4>
-                    <a href="/{{ goods.id }}/"><img src="/media/{{ goods.gpic }}"></a>
-{#                    静态文件添加目录static前一定加"/"#}
-                    <div class="prize"> ￥ {{ goods.gprice }}/{{ goods.gunit }} </div>
-                </li>
-                {% endfor %}
-			</ul>
-		</div>
-	</div>
-
-	<script type="text/javascript" src="/static/js/slide.js"></script>
-    <script type="text/javascript">
-        BCSlideshow('focuspic');
-        var oFruit = document.getElementById('fruit_more');
-        var oShownum = document.getElementById('show_count');
-
-        var hasorder = localStorage.getItem('order_finish');
-
-        if(hasorder)
-        {
-        oShownum.innerHTML = '2';
-        }
-
-        oFruit.onclick = function(){
-        window.location.href = 'list.html';
-        }
-    </script>
+    {% endfor %}
+{#  轮播图由 head 中引入的 slide.js 在页面加载后自动初始化，这里不要再重复引入 #}
 
 {% endblock center_body %}

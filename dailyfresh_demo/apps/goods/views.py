@@ -7,17 +7,17 @@ from user.models import GoodsBrowser, Banner, Advert
 
 
 def index(request):
-    # 查询各个分类的最新4条，最热4条数据
+    # 首页最多展示前 4 个分类，每个分类取最新 4 条、最热 4 条商品；分类不足 4 个时有几个显示几个
     typelist = TypeInfo.objects.all()
     #  _set 连表操作
-    type0 = typelist[0].goodsinfo_set.order_by('-id')[0:4]  # 按照上传顺序
-    type01 = typelist[0].goodsinfo_set.order_by('-gclick')[0:4]  # 按照点击量
-    type1 = typelist[1].goodsinfo_set.order_by('-id')[0:4]
-    type11 = typelist[1].goodsinfo_set.order_by('-gclick')[0:4]
-    type2 = typelist[2].goodsinfo_set.order_by('-id')[0:4]
-    type21 = typelist[2].goodsinfo_set.order_by('-gclick')[0:4]
-    type3 = typelist[3].goodsinfo_set.order_by('-id')[0:4]
-    type31 = typelist[3].goodsinfo_set.order_by('-gclick')[0:4]
+    sections = [
+        {
+            'type': typeinfo,
+            'new': typeinfo.goodsinfo_set.order_by('-id')[0:4],  # 按照上传顺序
+            'hot': typeinfo.goodsinfo_set.order_by('-gclick')[0:4],  # 按照点击量
+        }
+        for typeinfo in typelist[:4]
+    ]
 
     cart_num = 0
     # 判断是否存在登录状态
@@ -35,10 +35,7 @@ def index(request):
         "all_banner": all_banner,
         'cart_num': cart_num,
         'guest_cart': 1,
-        'type0': type0, 'type01': type01,
-        'type1': type1, 'type11': type11,
-        'type2': type2, 'type21': type21,
-        'type3': type3, 'type31': type31,
+        'sections': sections,
 
         # 'ad1': ad1,
         # 'ad2': ad2,
