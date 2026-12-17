@@ -313,7 +313,7 @@ CREATE TABLE `django_migrations` (
   `name` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `applied` datetime(6) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -322,7 +322,7 @@ CREATE TABLE `django_migrations` (
 
 LOCK TABLES `django_migrations` WRITE;
 /*!40000 ALTER TABLE `django_migrations` DISABLE KEYS */;
-INSERT INTO `django_migrations` VALUES (1,'contenttypes','0001_initial','2021-03-27 11:34:01.204100'),(2,'auth','0001_initial','2021-03-27 11:34:03.199600'),(3,'admin','0001_initial','2021-03-27 11:34:03.506100'),(4,'admin','0002_logentry_remove_auto_add','2021-03-27 11:34:03.528100'),(5,'admin','0003_logentry_add_action_flag_choices','2021-03-27 11:34:03.546100'),(6,'contenttypes','0002_remove_content_type_name','2021-03-27 11:34:03.800600'),(7,'auth','0002_alter_permission_name_max_length','2021-03-27 11:34:03.915600'),(8,'auth','0003_alter_user_email_max_length','2021-03-27 11:34:04.090100'),(9,'auth','0004_alter_user_username_opts','2021-03-27 11:34:04.108600'),(10,'auth','0005_alter_user_last_login_null','2021-03-27 11:34:04.238600'),(11,'auth','0006_require_contenttypes_0002','2021-03-27 11:34:04.252100'),(12,'auth','0007_alter_validators_add_error_messages','2021-03-27 11:34:04.269600'),(13,'auth','0008_alter_user_username_max_length','2021-03-27 11:34:04.407100'),(14,'auth','0009_alter_user_last_name_max_length','2021-03-27 11:34:04.516100'),(15,'captcha','0001_initial','2021-03-27 11:34:04.590600'),(16,'goods','0001_initial','2021-03-27 11:34:04.910100'),(17,'user','0001_initial','2021-03-27 11:34:05.360100'),(18,'cart','0001_initial','2021-03-27 11:34:05.581100'),(19,'order','0001_initial','2021-03-27 11:34:06.028100'),(20,'sessions','0001_initial','2021-03-27 11:34:06.091600'),(21,'user','0002_advert','2021-03-27 11:34:06.169100'),(22,'user','0003_advert_adtype','2021-03-27 11:34:06.274100'),(23,'xadmin','0001_initial','2021-03-27 11:34:06.852100');
+INSERT INTO `django_migrations` VALUES (1,'contenttypes','0001_initial','2021-03-27 11:34:01.204100'),(2,'auth','0001_initial','2021-03-27 11:34:03.199600'),(3,'admin','0001_initial','2021-03-27 11:34:03.506100'),(4,'admin','0002_logentry_remove_auto_add','2021-03-27 11:34:03.528100'),(5,'admin','0003_logentry_add_action_flag_choices','2021-03-27 11:34:03.546100'),(6,'contenttypes','0002_remove_content_type_name','2021-03-27 11:34:03.800600'),(7,'auth','0002_alter_permission_name_max_length','2021-03-27 11:34:03.915600'),(8,'auth','0003_alter_user_email_max_length','2021-03-27 11:34:04.090100'),(9,'auth','0004_alter_user_username_opts','2021-03-27 11:34:04.108600'),(10,'auth','0005_alter_user_last_login_null','2021-03-27 11:34:04.238600'),(11,'auth','0006_require_contenttypes_0002','2021-03-27 11:34:04.252100'),(12,'auth','0007_alter_validators_add_error_messages','2021-03-27 11:34:04.269600'),(13,'auth','0008_alter_user_username_max_length','2021-03-27 11:34:04.407100'),(14,'auth','0009_alter_user_last_name_max_length','2021-03-27 11:34:04.516100'),(15,'captcha','0001_initial','2021-03-27 11:34:04.590600'),(16,'goods','0001_initial','2021-03-27 11:34:04.910100'),(17,'user','0001_initial','2021-03-27 11:34:05.360100'),(18,'cart','0001_initial','2021-03-27 11:34:05.581100'),(19,'order','0001_initial','2021-03-27 11:34:06.028100'),(20,'sessions','0001_initial','2021-03-27 11:34:06.091600'),(21,'user','0002_advert','2021-03-27 11:34:06.169100'),(22,'user','0003_advert_adtype','2021-03-27 11:34:06.274100'),(23,'xadmin','0001_initial','2021-03-27 11:34:06.852100'),(24,'user','0004_upwd_max_length','2026-12-17 00:00:00.000000');
 /*!40000 ALTER TABLE `django_migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -574,7 +574,7 @@ DROP TABLE IF EXISTS `user_userinfo`;
 CREATE TABLE `user_userinfo` (
   `id` int NOT NULL AUTO_INCREMENT,
   `uname` varchar(20) COLLATE utf8_unicode_ci NOT NULL,
-  `upwd` varchar(40) COLLATE utf8_unicode_ci NOT NULL,
+  `upwd` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
   `uemail` varchar(254) COLLATE utf8_unicode_ci NOT NULL,
   `avatar` varchar(100) COLLATE utf8_unicode_ci NOT NULL,
   `ushou` varchar(20) COLLATE utf8_unicode_ci NOT NULL,
