@@ -8,7 +8,8 @@ from stdimage.models import StdImageField
 
 class UserInfo(models.Model):
     uname = models.CharField(max_length=20, verbose_name="用户名", unique=True)
-    upwd = models.CharField(max_length=40, verbose_name="用户密码", blank=False)
+    # 保存 Django make_password 生成的加盐哈希（如 pbkdf2_sha256$...），长度与 django.contrib.auth 一致
+    upwd = models.CharField(max_length=128, verbose_name="用户密码", blank=False)
     uemail = models.EmailField(verbose_name="邮箱", unique=True)
     avatar = StdImageField(
         default='image/default.jpg',
